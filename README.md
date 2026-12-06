@@ -13,6 +13,14 @@ Requires a Mac with a notch running macOS 15 or later.
 
 ## Install
 
+Paste this into Terminal:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/grvfr/notchisland-releases/main/install.sh | bash
+```
+
+It downloads the latest version, puts it in Applications and opens it. Or install by hand:
+
 1. Download **NotchIsland.zip** from the [latest release](../../releases/latest).
 2. Unzip it and drag **NotchIsland.app** into your **Applications** folder.
 3. The first time, **right-click the app → Open → Open**. (It isn't notarized by Apple, so macOS asks once.)
