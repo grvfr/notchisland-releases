@@ -23,7 +23,7 @@ VERSION=$(plutil -extract version raw -o - "$TMP/latest.json")
 URL=$(plutil -extract url raw -o - "$TMP/latest.json")
 SHA=$(plutil -extract sha256 raw -o - "$TMP/latest.json" 2>/dev/null || true)
 
-bold "Downloading NotchIsland $VERSION…"
+bold "Downloading NotchIsland ${VERSION}…"
 curl -fL --progress-bar "$URL" -o "$TMP/NotchIsland.zip" || fail "Download failed."
 if [ -n "$SHA" ]; then
   echo "$SHA  $TMP/NotchIsland.zip" | shasum -a 256 -c - >/dev/null 2>&1 || fail "Download was corrupted (checksum mismatch)."
@@ -35,7 +35,7 @@ DEST="/Applications"
 [ -w "$DEST" ] || DEST="$HOME/Applications"
 mkdir -p "$DEST"
 
-bold "Installing to $DEST…"
+bold "Installing to ${DEST}…"
 pkill -x NotchIsland 2>/dev/null && sleep 1 || true
 rm -rf "$DEST/$APP"
 ditto "$TMP/$APP" "$DEST/$APP"
